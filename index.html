@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="加班應援站" />
-  <title>組立人員加班應援站 — TWS 舞台主題與學生證版</title>
+  <title>組立人員加班應援站</title>
   <link id="pwaIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233288ef'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='white'%3E%E2%99%A1%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
@@ -12652,6 +12652,170 @@
       window.addEventListener("DOMContentLoaded", bootSync);
     })();
   </script>
+<!-- === TWS 7 大專輯主題模組（全新獨立版） === -->
+<style id="tws-album-theme-style">
+  :root {
+    --album-bg-top: #38bdf8;
+    --album-bg-mid: #bae6fd;
+    --album-bg-bottom: #f0f9ff;
+    --album-card: #f0f9ff;
+    --album-card-alt: #e0f2fe;
+    --album-ink: #082f49;
+    --album-muted: #0369a1;
+    --album-accent: #0284c7;
+    --album-btn: #0284c7;
+    --album-btn-ink: #ffffff;
+    --album-border: #0284c7;
+  }
 
+  body[data-album="sparkling-blue"] {
+    --album-bg-top: #38bdf8; --album-bg-mid: #bae6fd; --album-bg-bottom: #f0f9ff;
+    --album-card: #f0f9ff; --album-card-alt: #e0f2fe; --album-ink: #082f49; --album-muted: #0369a1;
+    --album-accent: #0284c7; --album-btn: #0284c7; --album-btn-ink: #ffffff; --album-border: #0284c7;
+  }
+  body[data-album="summer-beat"] {
+    --album-bg-top: #06b6d4; --album-bg-mid: #fef08a; --album-bg-bottom: #a7f3d0;
+    --album-card: #f0fdfa; --album-card-alt: #ccfbf1; --album-ink: #134e4a; --album-muted: #0f766e;
+    --album-accent: #0891b2; --album-btn: #0891b2; --album-btn-ink: #ffffff; --album-border: #0d9488;
+  }
+  body[data-album="last-bell"] {
+    --album-bg-top: #64748b; --album-bg-mid: #e2e8f0; --album-bg-bottom: #fdf2f8;
+    --album-card: #f8fafc; --album-card-alt: #e2e8f0; --album-ink: #1e293b; --album-muted: #475569;
+    --album-accent: #7c3aed; --album-btn: #475569; --album-btn-ink: #ffffff; --album-border: #64748b;
+  }
+  body[data-album="try-with-us"] {
+    --album-bg-top: #f97316; --album-bg-mid: #fed7aa; --album-bg-bottom: #1e293b;
+    --album-card: #1e293b; --album-card-alt: #0f172a; --album-ink: #fff7ed; --album-muted: #fed7aa;
+    --album-accent: #ea580c; --album-btn: #ea580c; --album-btn-ink: #ffffff; --album-border: #f97316;
+  }
+  body[data-album="play-hard"] {
+    --album-bg-top: #4f46e5; --album-bg-mid: #c084fc; --album-bg-bottom: #ec4899;
+    --album-card: #1e1b4b; --album-card-alt: #0f172a; --album-ink: #f5f3ff; --album-muted: #ddd6fe;
+    --album-accent: #a855f7; --album-btn: #7c3aed; --album-btn-ink: #ffffff; --album-border: #a855f7;
+  }
+  body[data-album="no-tragedy"] {
+    --album-bg-top: #f8fafc; --album-bg-mid: #e2e8f0; --album-bg-bottom: #cbd5e1;
+    --album-card: #f8fafc; --album-card-alt: #e2e8f0; --album-ink: #0f172a; --album-muted: #334155;
+    --album-accent: #334155; --album-btn: #1e293b; --album-btn-ink: #ffffff; --album-border: #334155;
+  }
+  body[data-album="to-us"] {
+    --album-bg-top: #60a5fa; --album-bg-mid: #fde68a; --album-bg-bottom: #fbcfe8;
+    --album-card: #eff6ff; --album-card-alt: #dbeafe; --album-ink: #1e3a8a; --album-muted: #1d4ed8;
+    --album-accent: #2563eb; --album-btn: #2563eb; --album-btn-ink: #ffffff; --album-border: #2563eb;
+  }
+
+  #tws-album-bar {
+    position: fixed;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 9980;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 24px);
+    padding: 8px 10px;
+    border-radius: 16px;
+    background: var(--album-card);
+    border: 2px solid var(--album-border);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+  }
+  #tws-album-bar .album-pill {
+    appearance: none;
+    border: 1.5px solid var(--album-border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--album-card-alt);
+    color: var(--album-ink);
+  }
+  #tws-album-bar .album-pill.is-active {
+    background: var(--album-btn);
+    color: var(--album-btn-ink);
+    border-color: var(--album-ink);
+  }
+
+  body[data-album] .card,
+  body[data-album] .topbar,
+  body[data-album] .nav-tabs,
+  body[data-album] .stats-zone-card {
+    background: var(--album-card) !important;
+    color: var(--album-ink) !important;
+    border-color: var(--album-border) !important;
+  }
+  body[data-album] h1, body[data-album] h2, body[data-album] h3, body[data-album] h4 {
+    color: var(--album-ink) !important;
+  }
+  body[data-album] .btn-theme,
+  body[data-album] .btn-submit,
+  body[data-album] .tab-btn.active {
+    background: var(--album-btn) !important;
+    color: var(--album-btn-ink) !important;
+  }
+</style>
+
+<script>
+(() => {
+  const STORAGE_KEY = "tws_album_theme_v1";
+  const ALBUMS = [
+    { id: "sparkling-blue", label: "Sparkling Blue" },
+    { id: "summer-beat",    label: "SUMMER BEAT!" },
+    { id: "last-bell",      label: "Last Bell" },
+    { id: "try-with-us",    label: "TRY WITH US" },
+    { id: "play-hard",      label: "play hard" },
+    { id: "no-tragedy",     label: "NO TRAGEDY" },
+    { id: "to-us",          label: "TO US" }
+  ];
+
+  const applyAlbum = (id) => {
+    const valid = ALBUMS.some((a) => a.id === id) ? id : "sparkling-blue";
+    document.body.setAttribute("data-album", valid);
+    document.body.setAttribute("data-theme", valid);
+    try { localStorage.setItem(STORAGE_KEY, valid); } catch (_) {}
+
+    const bar = document.getElementById("tws-album-bar");
+    if (bar) {
+      bar.querySelectorAll("[data-album-id]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.albumId === valid);
+      });
+    }
+  };
+
+  const mountBar = () => {
+    if (document.getElementById("tws-album-bar")) return;
+    const bar = document.createElement("div");
+    bar.id = "tws-album-bar";
+    bar.setAttribute("aria-label", "TWS 專輯主題切換");
+
+    ALBUMS.forEach((album) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "album-pill";
+      btn.dataset.albumId = album.id;
+      btn.textContent = album.label;
+      btn.addEventListener("click", () => applyAlbum(album.id));
+      bar.appendChild(btn);
+    });
+
+    document.body.appendChild(bar);
+  };
+
+  const init = () => {
+    mountBar();
+    let saved = "sparkling-blue";
+    try { saved = localStorage.getItem(STORAGE_KEY) || saved; } catch (_) {}
+    applyAlbum(saved);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.twsAlbumTheme = { set: applyAlbum, list: ALBUMS };
+})();
+</script>
 </body>
 </html>
